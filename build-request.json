@@ -1,0 +1,182 @@
+{
+  "kind": "build_request",
+  "title": "Basic storefront to sell moringa powder",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a simple storefront homepage that clearly presents moringa powder for sale, including product name, short description, price, key benefits, and calls-to-action to buy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage loads without errors and prominently features a single moringa powder product section",
+        "Page includes product name, description, price, and a primary 'Buy' / 'Add to cart' CTA in English",
+        "Layout is responsive for mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a basic cart and checkout flow for a single-product store: add to cart, adjust quantity, view totals, and proceed to checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can add moringa powder to cart from the product page",
+        "User can increase/decrease quantity in the cart and see totals update",
+        "User can navigate from cart to a checkout form"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a checkout form that collects customer details needed to fulfill an order (full name, email, phone, shipping address, and optional order notes) and validates required fields.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout form includes required fields: full name, email, phone, shipping address",
+        "Form validation prevents submitting when required fields are missing/invalid (e.g., email format)",
+        "On successful submit, user sees an order confirmation screen with an order identifier"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create backend order management APIs to store and retrieve orders (create order; list orders), persisting order data in canister stable storage.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes an update method to create an order with customer details, quantity, pricing snapshot, and timestamps",
+        "Backend persists orders so that they remain after canister upgrade (use stable variables/structures)",
+        "Backend exposes a query method to list existing orders"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the frontend checkout submission to the backend order creation API and show success/error states in the UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting checkout calls the backend create-order method and handles loading state",
+        "On backend error, user sees an English error message and can retry",
+        "On success, cart is cleared and confirmation view is shown"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a simple admin page to view submitted orders (read-only list with basic details). Gate access behind Internet Identity sign-in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin page requires Internet Identity sign-in before showing orders",
+        "Admin page lists orders with: order id, customer name, quantity, total, status/timestamp, and shipping address summary",
+        "Non-authenticated users cannot access the orders list view"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a cohesive visual theme across the app (colors, typography, spacing, components) suitable for a natural health product brand; avoid blue/purple as primary colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is consistent across homepage, cart, checkout, confirmation, and admin pages",
+        "Primary palette is not blue/purple; design feels earthy/natural (e.g., greens, warm neutrals)",
+        "Buttons, cards, forms, and headings share consistent styling"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add generated static brand/product images to the app and use them in the storefront (hero image and a simple logo). Store generated assets under frontend/public/assets/generated and reference them directly from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to sel my moringa powder"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used on the homepage/header",
+        "Images are loaded as static assets (not fetched from the backend)",
+        "Images display crisply on mobile and desktop without layout shifts"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in the main actor).",
+    "Do not modify any frontend files under the immutable paths listed in SYSTEM_CONTEXT; compose them from other components instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Integrating real payment processing (e.g., Stripe) or taking card payments.",
+    "Shipping rate calculations, tax calculations, discount codes, or multi-product catalog management.",
+    "Real-time order updates/notifications or email/SMS confirmations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal natural product logo mark with a moringa leaf motif (moringa-logo.dim_512x512.png)",
+      "Product hero illustration/photo-style image of moringa powder in a pouch/jar on a clean earthy background (moringa-hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Sell moringa powder via a basic e-commerce storefront on the Internet Computer"
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for user-facing text"
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

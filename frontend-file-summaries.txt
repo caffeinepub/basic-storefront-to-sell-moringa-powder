@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for home, cart, checkout, confirmation, and admin pages, wrapped in ThemeProvider and includes Toaster for notifications.",
+  "frontend/src/components/Layout.tsx": "Root layout component that renders the Header, main content area with Outlet for nested routes, Footer, and ProfileSetupModal for authenticated users.",
+  "frontend/src/components/Header.tsx": "Sticky header component with logo, navigation links (Home, Cart, Admin), cart item count badge, and login button.",
+  "frontend/src/components/Footer.tsx": "Footer component with brand info, quick links, social media icons, and attribution to caffeine.ai with UTM tracking.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component that handles Internet Identity login/logout with loading states and clears React Query cache on logout.",
+  "frontend/src/components/AccessDeniedScreen.tsx": "Access control UI component that displays when users lack required permissions, showing a message and login button.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog that prompts authenticated users without a profile to enter their name, preventing flash by checking actor and profile fetch states.",
+  "frontend/src/pages/HomePage.tsx": "Storefront homepage featuring hero section with product image, benefits grid, product details card, and CTA sections for the moringa powder product.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying cart items with quantity controls, remove buttons, order summary, and checkout navigation.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout form page with validated fields for contact info and shipping address, order summary, and backend order creation on submit.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page displaying success message, order ID from URL params, and navigation buttons to continue shopping or view admin orders.",
+  "frontend/src/pages/AdminOrdersPage.tsx": "Admin-only page that lists all orders with customer details, items, and totals, gated by Internet Identity authentication and admin role checks.",
+  "frontend/src/state/cart.ts": "Zustand store for cart state management with localStorage persistence, handling add/remove/update items and total calculations.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including user profile management (get/save) and order operations (create/list).",
+  "frontend/src/index.css": "Global styles with OKLCH-based earthy color system (warm greens and neutrals) for light and dark modes, avoiding blue/purple primaries.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom colors mapped to CSS variables, additional shadows, and maintaining the natural design system."
+}

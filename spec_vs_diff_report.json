@@ -1,0 +1,90 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T18:05:34.576Z",
+  "summary": "Implemented a single-product storefront with routing (home/cart/checkout/confirmation/admin), cart state, checkout form + validation, and an admin orders page gated by Internet Identity login. Added backend order APIs and a natural/earthy theme. However, backend order persistence and required order data fields (customer details, shipping address, timestamps) are not shown, and admin order details required by the spec cannot be fully satisfied with the current Order shape.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Persist orders in canister stable storage so they remain after canister upgrade; createOrder should store customer details, quantity, pricing snapshot, and timestamps.",
+      "reason": "backend/main.mo uses in-memory Map.empty for orders with no stable variables/structures and no upgrade hooks shown; Order type lacks timestamps and detailed customer/shipping fields.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Admin orders list must include order id, customer name, quantity, total, status/timestamp, and shipping address summary.",
+      "reason": "Backend Order type contains id, customerName, items, totalAmount, status only—no timestamp or shipping address fields. Admin page therefore cannot reliably display timestamp or shipping address summary from stored order data.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/AdminOrdersPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Frontend checkout should submit customer details (full name, email, phone, shipping address, optional notes) to backend order creation API and backend should store them.",
+      "reason": "Checkout form collects many fields, but useCreateOrder/createOrder only send id, customerName, items, totalAmount; backend createOrder signature does not accept or store email/phone/address/notes.",
+      "evidence": [
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile management (get/save caller profile) and a forced profile setup modal flow.",
+      "reason": "BuildRequest does not ask for user profiles or mandatory profile setup; added backend APIs and UI modal around profile state.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Custom access-control system with secret-token initialization and admin/user permissions mixins.",
+      "reason": "Spec only requires admin page gated by Internet Identity sign-in; it does not request secret-token-based access control initialization or additional authorization mixins.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Footer with social links and external 'caffeine.ai' referral link.",
+      "reason": "Not requested as part of storefront/cart/checkout/admin requirements.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminOrdersPage.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "frontend/src/state/cart.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

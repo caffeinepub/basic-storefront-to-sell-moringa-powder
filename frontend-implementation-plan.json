@@ -1,0 +1,239 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Moringa powder single-product storefront (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive storefront homepage presenting moringa powder with key info and a primary purchase CTA.",
+      "acceptanceCriteria": [
+        "Homepage loads without errors and prominently features a single moringa powder product section",
+        "Page includes product name, description, price, and a primary 'Buy' / 'Add to cart' CTA in English",
+        "Layout is responsive for mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell and route wiring for the storefront pages (home, cart, checkout, confirmation, admin). Ensure the homepage contains a single moringa powder product section with name, short description, price, key benefits, and an 'Add to cart' CTA, laid out responsively. (Use shadcn-ui components for consistent cards/buttons/typography where appropriate; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement the storefront homepage UI for the single moringa powder product: hero section, product summary, key benefits list, price display, and primary add-to-cart CTA. Wire in static generated hero/logo assets (REQ-8) and ensure mobile/desktop responsiveness. (Use shadcn-ui components for Button/Card; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a simple header with brand/logo, navigation links (Home, Cart, Admin), and a cart item count indicator. (Use shadcn-ui components where helpful; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/state/cart.ts",
+          "operation": "create",
+          "description": "Add a small cart state module for a single-product cart (add item, remove, set quantity, compute totals) with optional localStorage persistence."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a basic single-product cart and checkout navigation: add to cart, adjust quantity, view totals, proceed to checkout.",
+      "acceptanceCriteria": [
+        "User can add moringa powder to cart from the product page",
+        "User can increase/decrease quantity in the cart and see totals update",
+        "User can navigate from cart to a checkout form"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create the cart page UI: list the single product line item, quantity stepper (+/-), remove/clear actions, subtotal/total display, and a 'Proceed to checkout' button. (Use shadcn-ui components for inputs/buttons/cards; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/state/cart.ts",
+          "operation": "modify",
+          "description": "Extend cart state to support quantity adjustments, derived totals, and a clear-cart action used by cart/checkout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the cart page is navigable from the header and that the home page 'Add to cart' CTA routes users appropriately (e.g., stay on home with toast or navigate to cart), while keeping the flow simple for a single-product store."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a validated checkout form collecting fulfillment details and show an order confirmation screen with an order identifier.",
+      "acceptanceCriteria": [
+        "Checkout form includes required fields: full name, email, phone, shipping address",
+        "Form validation prevents submitting when required fields are missing/invalid (e.g., email format)",
+        "On successful submit, user sees an order confirmation screen with an order identifier"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Implement a checkout form page with required fields (full name, email, phone, shipping address) and optional order notes, including client-side validation and inline error messaging in English. (Use shadcn-ui components for form inputs/textareas/buttons; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create a confirmation page that displays an order identifier and a short English confirmation message, plus a link back to the storefront."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire checkout and confirmation routes so users can navigate Cart → Checkout → Confirmation without dead ends."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Connect checkout submission to backend order creation and show loading/success/error states; clear cart on success.",
+      "acceptanceCriteria": [
+        "Submitting checkout calls the backend create-order method and handles loading state",
+        "On backend error, user sees an English error message and can retry",
+        "On success, cart is cleared and confirmation view is shown"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/orders.ts",
+          "operation": "create",
+          "description": "Add a small orders API wrapper that uses useActor() to call backend createOrder/listOrders with frontend-friendly helpers (e.g., generating an order id, converting totals to bigint safely) and consistent error mapping for UI messages."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "On submit, call the backend createOrder via the orders API wrapper, show a loading/disabled submit state, handle errors with a clear English message and retry ability, and navigate to confirmation with the generated order identifier on success. Ensure cart is cleared on success."
+        },
+        {
+          "path": "frontend/src/state/cart.ts",
+          "operation": "modify",
+          "description": "Ensure the cart clear/reset behavior is available to checkout after a successful backend submission."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Read the order identifier from navigation state or URL params and render it in the confirmation UI; show a fallback message if not available (without crashing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add an admin orders list page gated by Internet Identity sign-in and admin authorization checks.",
+      "acceptanceCriteria": [
+        "Admin page requires Internet Identity sign-in before showing orders",
+        "Admin page lists orders with: order id, customer name, quantity, total, status/timestamp, and shipping address summary",
+        "Non-authenticated users cannot access the orders list view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminOrdersPage.tsx",
+          "operation": "create",
+          "description": "Create a read-only admin page that checks authentication (Internet Identity) and admin status before loading order data. If authorized, fetch and render a simple orders list with required details. Handle authorization failures gracefully with an English message. (Use the authorization component flow for Internet Identity gating and role checks; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a login/logout button using useInternetIdentity() and clear cached React Query data on logout. Style it to match the app theme (avoid blue/purple primary). (Use the authorization component guidance for login/logout behavior; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create a small access denied screen used when a user is not signed in or not an admin, including a LoginButton and an English explanation. (Use the authorization component guidance for access control UI; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement a profile setup modal that prompts for a display name the first time a principal logs in (getCallerUserProfile == null) and saves via saveCallerUserProfile. Ensure it does not flash before actor/profile queries are ready. (Use the authorization component guidance for preventing modal flash and profile setup; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the admin route into the app navigation and wrap it with the required auth/admin gating UI (login required, non-admin denied). Ensure non-authenticated users cannot access the orders list view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a cohesive earthy/natural visual theme (no blue/purple as primary) across storefront, cart, checkout, confirmation, and admin UI.",
+      "acceptanceCriteria": [
+        "Theme is consistent across homepage, cart, checkout, confirmation, and admin pages",
+        "Primary palette is not blue/purple; design feels earthy/natural (e.g., greens, warm neutrals)",
+        "Buttons, cards, forms, and headings share consistent styling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global styling and CSS variables (used by Tailwind/shadcn tokens) for an earthy/natural palette (greens and warm neutrals), consistent typography, and spacing. Ensure primary color is not blue/purple."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions only as needed to support the natural brand theme (e.g., additional semantic colors, shadows, radii) while keeping styling consistent across pages."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Align header layout/typography/button styles with the global theme so it matches all pages consistently."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure home page cards, headings, benefits list, and CTA styling use the shared theme tokens consistently (natural/earthy look)."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Ensure cart UI (quantity controls, totals, buttons) follows the same component styling and theme tokens."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Ensure form fields, validation messages, and submit button follow consistent themed styling."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Ensure confirmation view typography and layout match the overall theme."
+        },
+        {
+          "path": "frontend/src/pages/AdminOrdersPage.tsx",
+          "operation": "modify",
+          "description": "Ensure admin list table/cards and states (loading/empty/error) match the overall theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add and use generated static brand/product images (logo + hero) from frontend/public/assets/generated with crisp, stable rendering.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are used on the homepage/header",
+        "Images are loaded as static assets (not fetched from the backend)",
+        "Images display crisply on mobile and desktop without layout shifts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/moringa-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at the exact required path: frontend/public/assets/generated/moringa-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/moringa-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero asset at the exact required path: frontend/public/assets/generated/moringa-hero.dim_1600x900.png."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Reference and render the static logo image from frontend/public/assets/generated/moringa-logo.dim_512x512.png with appropriate sizing so it remains crisp and does not cause layout shifts."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Reference and render the static hero image from frontend/public/assets/generated/moringa-hero.dim_1600x900.png in the hero section using a stable layout (reserve space) for mobile and desktop."
+        }
+      ]
+    }
+  ]
+}

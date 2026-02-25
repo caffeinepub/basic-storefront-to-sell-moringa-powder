@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build an app/site to sell moringa powder (basic e-commerce).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal natural product logo mark with a moringa leaf motif (moringa-logo.dim_512x512.png)\n- Product hero illustration/photo-style image of moringa powder in a pouch/jar on a clean earthy background (moringa-hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-simple-storefront-homepage-that-clearly-presents-moringa-powder-for-sale-including-product-name-short-description-price-key-benefits-and-calls-to-action-to-buy",
+      "title": "Create a simple storefront homepage that clearly presents moringa powder for sale, including product name, short description, price, key benefits, and calls-to-action to buy.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-basic-cart-and-checkout-flow-for-a-single-product-store-add-to-cart-adjust-quantity-view-totals-and-proceed-to-checkout",
+      "title": "Implement a basic cart and checkout flow for a single-product store: add to cart, adjust quantity, view totals, and proceed to checkout.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-checkout-form-that-collects-customer-details-needed-to-fulfill-an-order-full-name-email-phone-shipping-address-and-optional-order-notes-and-validates-required-fields",
+      "title": "Add a checkout form that collects customer details needed to fulfill an order (full name, email, phone, shipping address, and optional order notes) and validates required fields.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-frontend-checkout-submission-to-the-backend-order-creation-api-and-show-success-error-states-in-the-ui",
+      "title": "Connect the frontend checkout submission to the backend order creation API and show success/error states in the UI.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-admin-page-to-view-submitted-orders-read-only-list-with-basic-details-gate-access-behind-internet-identity-sign-in",
+      "title": "Add a simple admin page to view submitted orders (read-only list with basic details). Gate access behind Internet Identity sign-in.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-across-the-app-colors-typography-spacing-components-suitable-for-a-natural-health-product-brand-avoid-blue-purple-as-primary-colors",
+      "title": "Apply a cohesive visual theme across the app (colors, typography, spacing, components) suitable for a natural health product brand; avoid blue/purple as primary colors.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-product-images-to-the-app-and-use-them-in-the-storefront-hero-image-and-a-simple-logo-store-generated-assets-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add generated static brand/product images to the app and use them in the storefront (hero image and a simple logo). Store generated assets under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a basic e-commerce experience to sell moringa powder (product listing and purchase flow).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create backend order management APIs to store and retrieve orders (create order; list orders), persisting order data in canister stable storage.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Basic storefront to sell moringa powder",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
